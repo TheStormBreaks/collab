@@ -1,7 +1,8 @@
 
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { getResumeFeedbackAction, type ResumeState } from '@/lib/actions';
 import { Textarea } from './ui/textarea';
 import { Button } from './ui/button';
@@ -31,7 +32,7 @@ function SubmitButton() {
 
 export function ResumeFeedbackForm() {
   const initialState: ResumeState = { success: false };
-  const [state, formAction] = useFormState(getResumeFeedbackAction, initialState);
+  const [state, formAction] = useActionState(getResumeFeedbackAction, initialState);
 
   return (
     <div className="space-y-6">

@@ -1,7 +1,8 @@
 
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { generateRoadmapAction, type RoadmapState } from '@/lib/actions';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Input } from './ui/input';
@@ -31,7 +32,7 @@ function SubmitButton() {
 
 export function RoadmapGeneratorForm() {
   const initialState: RoadmapState = { success: false };
-  const [state, formAction] = useFormState(generateRoadmapAction, initialState);
+  const [state, formAction] = useActionState(generateRoadmapAction, initialState);
 
   return (
     <Card>
