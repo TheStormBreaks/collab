@@ -1,3 +1,5 @@
+
+import Link from 'next/link';
 import {
   Card,
   CardContent,
@@ -26,24 +28,26 @@ export default function RoadmapsPage() {
           {mockMasterRoadmaps.map((roadmap) => {
             const Icon = LucideIcons[roadmap.icon as keyof typeof LucideIcons] || LucideIcons.Briefcase;
             return (
-              <Card key={roadmap.id} className="hover:shadow-lg transition-shadow">
-                <CardHeader>
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <CardTitle className="text-xl">{roadmap.title}</CardTitle>
-                      <CardDescription className="mt-1">{roadmap.description}</CardDescription>
+              <Link href={`/roadmaps/${roadmap.id}`} key={roadmap.id}>
+                <Card className="hover:shadow-lg transition-shadow h-full">
+                  <CardHeader>
+                    <div className="flex items-start justify-between">
+                      <div>
+                        <CardTitle className="text-xl">{roadmap.title}</CardTitle>
+                        <CardDescription className="mt-1">{roadmap.description}</CardDescription>
+                      </div>
+                      <Icon className="h-8 w-8 text-muted-foreground" />
                     </div>
-                    <Icon className="h-8 w-8 text-muted-foreground" />
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex flex-wrap gap-2">
-                    {roadmap.tags.map((tag) => (
-                      <Badge key={tag} variant="outline">{tag}</Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="flex flex-wrap gap-2">
+                      {roadmap.tags.map((tag) => (
+                        <Badge key={tag} variant="outline">{tag}</Badge>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </Link>
             );
           })}
         </div>
