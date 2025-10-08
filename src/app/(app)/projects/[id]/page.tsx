@@ -9,7 +9,7 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { mockProjects, mockTasks, mockFiles } from '@/lib/mock-data';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -24,10 +24,13 @@ import {
 } from '@/components/ui/table';
 import { File, FolderKanban, Info, MessageSquare, Download } from 'lucide-react';
 
-export default function ProjectDetailPage({ params }: { params: { id: string } }) {
-  const project = mockProjects.find((p) => p.id === params.id);
-  const tasks = mockTasks[params.id as keyof typeof mockTasks] || [];
-  const files = mockFiles[params.id as keyof typeof mockFiles] || [];
+export default function ProjectDetailPage() {
+  const params = useParams();
+  const id = Array.isArray(params.id) ? params.id[0] : params.id;
+
+  const project = mockProjects.find((p) => p.id === id);
+  const tasks = mockTasks[id as keyof typeof mockTasks] || [];
+  const files = mockFiles[id as keyof typeof mockFiles] || [];
 
   if (!project) {
     notFound();
