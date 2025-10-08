@@ -1,3 +1,4 @@
+
 import {
   Card,
   CardContent,
@@ -52,11 +53,11 @@ export default function ProjectsPage() {
                   className="object-cover group-hover:scale-105 transition-transform duration-300"
                   data-ai-hint={project.image.imageHint}
                 />
-                 <div className="absolute top-2 right-2">
+                <div className="absolute top-2 right-2">
                     <Badge variant={project.status === 'Recruiting' ? 'default' : 'secondary'} className={project.status === 'Recruiting' ? 'bg-accent text-accent-foreground' : ''}>
                         {project.status}
                     </Badge>
-                 </div>
+                </div>
               </div>
             )}
             <CardHeader>
@@ -77,7 +78,7 @@ export default function ProjectsPage() {
                 {project.tags.map((tag) => (
                   <Badge key={tag} variant="outline">
                     {tag}
-                  </badge>
+                  </Badge>
                 ))}
               </div>
             </CardContent>
